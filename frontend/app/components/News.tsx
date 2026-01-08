@@ -33,7 +33,7 @@ export default async function News() {
               />
             )}
             <div className="p-4">
-              <p className="text-foreground/50">
+              <p className="text-gray-400">
                 {new Date(item.publishedAt).toLocaleDateString("no-NO")}
               </p>
               <h3>{item.title}</h3>

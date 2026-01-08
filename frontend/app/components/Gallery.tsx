@@ -24,7 +24,7 @@ export default async function Gallery() {
               alt={img.alt || "Gallery Image " + (imgIndex + 1)}
               width={500}
               height={800}
-              className="aspect-[5/8] object-cover w-full"
+              className="aspect-[5/8] object-cover w-full lg:aspect-square"
             />
           </li>
         ))}

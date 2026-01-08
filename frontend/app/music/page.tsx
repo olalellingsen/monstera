@@ -39,16 +39,23 @@ export default async function page() {
         <ul className="flex flex-wrap gap-6">
           {albums.map((album) => (
             <li key={album._id}>
-              <h3>{album.title}</h3>
-              <Image
-                src={urlForImage(album.coverArt).url()}
-                alt={album.title || "Album Cover"}
-                width={500}
-                height={500}
-                className="w-sm lg:w-md"
-              />
+              <Link
+                href={album.spotifyLink || "#"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group"
+              >
+                <h3>{album.title}</h3>
+                <Image
+                  src={urlForImage(album.coverArt).url()}
+                  alt={album.title || "Album Cover"}
+                  width={500}
+                  height={500}
+                  className="w-sm lg:w-md group-hover:opacity-80 transition"
+                />
+              </Link>
               <p className="text-gray-400">
-                Release:{" "}
+                Released:{" "}
                 {new Date(album.releaseDate).toLocaleDateString("no-NO")}
               </p>
             </li>
@@ -61,14 +68,21 @@ export default async function page() {
         <ul className="flex flex-wrap gap-6">
           {singles.map((single) => (
             <li key={single._id}>
-              <h3>{single.title}</h3>
-              <Image
-                src={urlForImage(single.coverArt).url()}
-                alt={single.title || "Single Cover"}
-                width={400}
-                height={400}
-                className="sm:max-w-xs"
-              />
+              <Link
+                href={single.spotifyLink || "#"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group"
+              >
+                <h3>{single.title}</h3>
+                <Image
+                  src={urlForImage(single.coverArt).url()}
+                  alt={single.title || "Single Cover"}
+                  width={400}
+                  height={400}
+                  className="sm:max-w-xs group-hover:opacity-80 transition"
+                />
+              </Link>
             </li>
           ))}
         </ul>

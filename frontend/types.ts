@@ -45,6 +45,7 @@ export type GalleryType = {
 export type Release = {
   _id: string;
   title: string;
+  spotifyLink?: string;
   coverArt: {
     _type: "image";
     asset: {
