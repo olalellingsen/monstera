@@ -36,7 +36,12 @@ export const myPortableTextComponents = {
       const href = value?.href || "#";
       const rel = !href.startsWith("/") ? "noreferrer noopener" : undefined;
       return (
-        <Link className="underline" target="_blank" href={href} rel={rel}>
+        <Link
+          target="_blank"
+          href={href}
+          rel={rel}
+          className="underline hover:no-underline"
+        >
           {children}
         </Link>
       );

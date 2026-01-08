@@ -5,7 +5,7 @@ import Image from "next/image";
 import { myPortableTextComponents } from "./PortableTextComponent";
 
 const NEWS_QUERY = defineQuery(`
-  *[_type == "news"]{
+  *[_type == "news" ] | order(publishedAt desc) {
     _id,
     title,
     publishedAt,
@@ -15,12 +15,12 @@ const NEWS_QUERY = defineQuery(`
 `);
 
 export default async function News() {
-  const news = await client.fetch<NewsItem[]>(NEWS_QUERY, {});
+  const news = await client.fetch<NewsItem[]>(NEWS_QUERY);
 
   return (
     <section>
       <h2>Latest</h2>
-      <ul className="">
+      <ul className="space-y-4">
         {news.map((item) => (
           <li key={item._id} className="grid sm:grid-cols-2 bg-foreground/10">
             {item.image && (

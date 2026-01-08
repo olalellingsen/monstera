@@ -20,19 +20,23 @@ body {
 
 h1 {
   text-transform: uppercase;
-  @apply text-4xl sm:text-5xl xl:text-7xl;
+  @apply text-4xl sm:text-5xl xl:text-7xl mb-2;
 }
 
 h2 {
   text-transform: uppercase;
-  @apply text-2xl sm:text-3xl xl:text-5xl mt-4;
+  @apply text-2xl sm:text-3xl xl:text-5xl mb-2;
 }
 
 h3 {
-  @apply text-xl sm:text-2xl xl:text-3xl mt-4;
+  @apply text-xl font-medium sm:text-2xl xl:text-3xl mb-1;
 }
 
 p,
 a {
   @apply text-base sm:text-lg xl:text-xl;
+}
+
+a {
+  @apply md:cursor-none hover:italic;
 }
