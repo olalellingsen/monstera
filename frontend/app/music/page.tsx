@@ -22,6 +22,7 @@ const SINGLE_QUERY = defineQuery(`
     _id,
     title,
     coverArt,
+    spotifyLink,
     releaseDate,
   }
 `);
