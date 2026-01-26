@@ -3,8 +3,10 @@ import { Concert } from "@/types";
 import { defineQuery } from "next-sanity";
 import Link from "next/dist/client/link";
 
+const today = new Date().toISOString().split("T")[0];
+
 const UPCOMING_CONCERTS_QUERY = defineQuery(`
-  *[_type == "concerts" && date >= now()] | order(date asc) {
+  *[_type == "concerts" && date >= "${today}"] | order(date asc) {
     _id,
     title,
     date,
@@ -15,7 +17,7 @@ const UPCOMING_CONCERTS_QUERY = defineQuery(`
 `);
 
 const PREVIUS_CONCERTS_QUERY = defineQuery(`
-  *[_type == "concerts" && date < now()] | order(date desc) {
+  *[_type == "concerts" && date < "${today}"] | order(date desc) {
     _id,
     title,
     date,
@@ -25,10 +27,10 @@ const PREVIUS_CONCERTS_QUERY = defineQuery(`
 
 export default async function page() {
   const upcomingConcerts = await client.fetch<Concert[]>(
-    UPCOMING_CONCERTS_QUERY
+    UPCOMING_CONCERTS_QUERY,
   );
   const previousConcerts = await client.fetch<Concert[]>(
-    PREVIUS_CONCERTS_QUERY
+    PREVIUS_CONCERTS_QUERY,
   );
 
   return (

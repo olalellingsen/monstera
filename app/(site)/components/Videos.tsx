@@ -4,7 +4,7 @@ import { defineQuery } from "next-sanity";
 function getEmbedUrl(url?: string) {
   if (!url) return "";
   const youtubeMatch = url.match(
-    /(?:youtube\.com\/watch\?v=|youtu\.be\/)([^\&\?\/]+)/
+    /(?:youtube\.com\/watch\?v=|youtu\.be\/)([^\&\?\/]+)/,
   );
   if (youtubeMatch && youtubeMatch[1]) {
     return `https://www.youtube.com/embed/${youtubeMatch[1]}`;
@@ -14,28 +14,24 @@ function getEmbedUrl(url?: string) {
 
 const VIDEO_QUERY = defineQuery(`
  *[_type == "videos"]{
-    videoList[]{
-      title,
-      videoUrl,
-    }
-  }[0]
+    title,
+    videoUrl,
+ }
 `);
 
-type Videos = {
-  videoList: {
-    title: string;
-    videoUrl: string;
-  }[];
-};
+interface Video {
+  title: string;
+  videoUrl: string;
+}
 
 export default async function Videos() {
-  const videos = await client.fetch<Videos>(VIDEO_QUERY);
+  const videos = await client.fetch<Video[]>(VIDEO_QUERY);
 
   return (
     <section>
       <h2>Videos</h2>
       <ul>
-        {videos.videoList.map((video) => {
+        {videos.map((video) => {
           const embedUrl = getEmbedUrl(video.videoUrl);
           return (
             <li key={video.videoUrl}>
