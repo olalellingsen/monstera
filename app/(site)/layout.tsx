@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   title: "MONSTERA",
 };
 
+export const revalidate = 60;
+
 export default function RootLayout({
   children,
 }: Readonly<{
