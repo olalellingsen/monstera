@@ -1,11 +1,10 @@
 import { defineQuery } from "next-sanity";
 import Image from "next/image";
 import { client, urlForImage } from "@/sanity/client";
-import News from "./components/News";
-import UpcomingConcerts from "./components/UpcomingConcerts";
-import Link from "next/link";
-import Gallery from "./components/Gallery";
-import Videos from "./components/Videos";
+import News from "@/app/(site)/components/News";
+import UpcomingConcerts from "@/app/(site)/components/UpcomingConcerts";
+import Gallery from "@/app/(site)/components/Gallery";
+import Videos from "@/app/(site)/components/Videos";
 
 const HEADER_QUERY = defineQuery(`
   *[_type == "header"][0]{
