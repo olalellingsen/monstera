@@ -14,7 +14,7 @@ const HEADER_QUERY = defineQuery(`
 `);
 
 export default async function Home() {
-  const header = await client.fetch(HEADER_QUERY, {});
+  const header = await client.fetch(HEADER_QUERY);
 
   return (
     <>
